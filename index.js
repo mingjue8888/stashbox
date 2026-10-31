@@ -20,10 +20,6 @@
     clearInputs();
     window.addEventListener("load", clearInputs);
 
-    /* ---------- 获取浏览器URL路径上的参数 ---------- */
-    const params = new URLSearchParams(window.location.search);
-    const lang = params.get("lang");
-
     /* ---------- 国际化（右上角下拉框切换语言，文本可逐个校对） ---------- */
     const I18N = {
         lang: "zh",
@@ -345,15 +341,7 @@
         },
         init() {
             let stored = null;
-            try {
-                if (lang && this.dict[lang]) {
-                    stored = lang;
-                    localStorage.setItem("stash_lang", lang);
-                } else {
-                    const s = localStorage.getItem("stash_lang");
-                    if (s && this.dict[s]) stored = s;
-                }
-            } catch (e) {}
+            try { const s = localStorage.getItem("stash_lang"); if (s && this.dict[s]) stored = s; } catch (e) {}
             if (stored) { this.lang = stored; const sel = $("langSel"); if (sel) sel.value = stored; }
             this.apply();
         }
